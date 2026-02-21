@@ -1,0 +1,12 @@
+[user]
+	name = Felipe Coelho
+	email = 60716370+Felipeness@users.noreply.github.com
+[init]
+	defaultBranch = main
+[core]
+	editor = code --wait
+	autocrlf = input
+[pull]
+	rebase = true
+[push]
+	autoSetupRemote = true
