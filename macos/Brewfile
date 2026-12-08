@@ -8,3 +8,4 @@ cask "mongodb-compass"
 cask "visual-studio-code"
 cask "grok-build-app"  # Cursor (renomeado no homebrew)
 cask "postman"
+cask "hammerspoon"  # atalhos globais (macos/hammerspoon/init.lua)
