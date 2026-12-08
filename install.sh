@@ -59,6 +59,7 @@ ok "node $(node -v), python $(python --version | cut -d' ' -f2), rtk $(rtk --ver
 # 3. Shell, prompt, editor, terminal
 step "zsh, starship, nvim, ghostty, tmux"
 link "$DOTFILES/zsh/.zshrc" "$HOME/.zshrc"
+link "$DOTFILES/zsh/.zprofile" "$HOME/.zprofile"
 link "$DOTFILES/starship/starship.toml" "$HOME/.config/starship.toml"
 link "$DOTFILES/nvim" "$HOME/.config/nvim"
 link "$DOTFILES/ghostty" "$HOME/.config/ghostty"
@@ -149,9 +150,11 @@ if [ "$SKIP_CLAUDE" = 0 ]; then
   if command -v claude >/dev/null; then
     existing="$(claude mcp list 2>/dev/null || true)"
     add_mcp() { grep -q "^$1:" <<<"$existing" && ok "MCP $1 ja existe" || { claude mcp add -s user "$@" >/dev/null && ok "MCP $1"; }; }
-    add_mcp context7 -- npx -y @upstash/context7-mcp@latest
-    add_mcp deepwiki -- npx -y mcp-deepwiki@latest
-    add_mcp playwright -- npx -y @playwright/mcp@latest
+    # caminho absoluto: o Claude Code pode subir sem o mise no PATH
+    npx="$HOME/.local/share/mise/shims/npx"
+    add_mcp context7 -- "$npx" -y @upstash/context7-mcp@latest
+    add_mcp deepwiki -- "$npx" -y mcp-deepwiki@latest
+    add_mcp playwright -- "$npx" -y @playwright/mcp@latest
 
     # Plugins do enabledPlugins (marketplaces extras vem do extraKnownMarketplaces)
     jq -r '.extraKnownMarketplaces // {} | .[].source.repo' "$current" | while read -r repo; do
