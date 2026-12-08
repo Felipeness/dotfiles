@@ -54,4 +54,18 @@ autoload -Uz add-zsh-hook
 add-zsh-hook chpwd _gh_account_by_dir
 _gh_account_by_dir
 
+# Claude Code segue a pasta, como o gh: ~/pessoal usa a conta pessoal
+# (CLAUDE_CONFIG_DIR separado = login, historico e MCPs separados; CLAUDE.md,
+# hooks, skills e plugins sao links para ~/.claude). Forcar: claude-pessoal / claude-empresa.
+CLAUDE_PERSONAL_DIR="$HOME/.claude-pessoal"
+claude() {
+  if [[ $PWD == $HOME/pessoal || $PWD == $HOME/pessoal/* ]]; then
+    CLAUDE_CONFIG_DIR="$CLAUDE_PERSONAL_DIR" command claude "$@"
+  else
+    command claude "$@"
+  fi
+}
+claude-pessoal() { CLAUDE_CONFIG_DIR="$CLAUDE_PERSONAL_DIR" command claude "$@"; }
+claude-empresa() { (unset CLAUDE_CONFIG_DIR; command claude "$@"); }
+
 [ -f ~/.zshrc.local ] && source ~/.zshrc.local
