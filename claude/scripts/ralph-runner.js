@@ -375,7 +375,8 @@ function runClaude(prompt, cwd, stateDir, iteration) {
   log(stateDir, `Running: claude -p [prompt] --dangerously-skip-permissions --max-turns ${taskConfig.maxTurns}`)
 
   try {
-    const output = execSync(`claude ${claudeArgs.map(a => `"${a}"`).join(' ')}`, {
+    // sem shell: o prompt carrega journal e codigo, e aspas/$() nele virariam comando
+    const output = execFileSync('claude', claudeArgs, {
       cwd,
       encoding: 'utf8',
       maxBuffer: 50 * 1024 * 1024,
