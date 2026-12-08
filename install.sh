@@ -122,6 +122,12 @@ alias.lg log --oneline --graph --decorate -20
 alias.uncommit reset --soft HEAD~1
 alias.fixup commit --fixup
 EOF
+# Azure DevOps (grupoltm) via token do `az login`, sem PAT salvo.
+# Login: az login --tenant 16904e7d-c4aa-4f87-b946-bd34d60a4237
+#   (o tenant do grupoltm e outro que o de familhao.com; device code e bloqueado)
+link "$DOTFILES/scripts/git-credential-azure-cli" "$HOME/.local/bin/git-credential-azure-cli"
+git config --global credential.https://dev.azure.com.helper azure-cli
+git config --global credential.https://grupoltm.visualstudio.com.helper azure-cli
 git config --global alias.gone "!git branch -vv | grep ': gone]' | awk '{print \$1}'"
 ok "git config aplicado"
 

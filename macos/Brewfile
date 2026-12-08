@@ -1,5 +1,6 @@
 # So o que o mise nao cobre: binarios que precisam de lib do sistema e apps/fontes.
 brew "tmux"
+brew "azure-cli"  # repos da Familhao no Azure DevOps (grupoltm)
 
 cask "ghostty"
 cask "font-maple-mono-nf"
