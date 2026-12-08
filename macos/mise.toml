@@ -1,7 +1,7 @@
 # Mise global (macOS) — linkado em ~/.config/mise/config.toml pelo install.sh
 # No Windows essas CLIs vem do winget; no mac o mise instala tudo sem sudo.
 [tools]
-node = "26"
+node = "lts"
 python = "3.15"
 go = "latest"
 dotnet = ["11", "10"]  # 11 = mais novo, 10 = LTS (clube-beneficios-dotnet)

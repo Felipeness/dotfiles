@@ -53,6 +53,20 @@ if [ "$SKIP_BREW" = 0 ]; then
   fi
 fi
 
+# Docker Desktop pela imagem oficial: o cask chama sudo para criar /usr/local/bin,
+# e em Mac gerenciado (sudo restrito) isso falha. Copiar o app nao pede sudo, e o
+# Docker instala o CLI em ~/.docker/bin quando configurado como "User".
+if [ "$SKIP_BREW" = 0 ] && [ ! -d /Applications/Docker.app ]; then
+  step "Docker Desktop"
+  tmp_dmg="$(mktemp -d)/Docker.dmg"
+  curl -fsSL -o "$tmp_dmg" "https://desktop.docker.com/mac/main/$(uname -m | sed 's/x86_64/amd64/')/Docker.dmg"
+  vol="$(hdiutil attach -nobrowse -readonly "$tmp_dmg" | awk -F'\t' '/\/Volumes\//{print $NF}')"
+  ditto "$vol/Docker.app" /Applications/Docker.app
+  hdiutil detach -quiet "$vol"
+  rm "$tmp_dmg"
+  ok "Docker Desktop em /Applications (abra uma vez para concluir)"
+fi
+
 # 2. mise + CLIs (sem sudo)
 step "mise e ferramentas CLI"
 command -v mise >/dev/null || curl -fsSL https://mise.run | sh

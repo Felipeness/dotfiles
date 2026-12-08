@@ -2,7 +2,7 @@
 # https://mise.jdx.dev/
 
 [tools]
-node = "22"
+node = "lts"
 python = "3.13"
 helmfile = "latest"
 
