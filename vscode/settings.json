@@ -280,7 +280,10 @@
   "docker.extension.enableComposeLanguageServer": false,
   // ── Settings Sync ───────────────────────────────────────────────────
   "settingsSync.ignoredExtensions": [
-    "prisma.prisma-insider"
+    "prisma.prisma-insider",
+    // so Windows: fora do sync para o Mac nao instalar nem remover nos outros
+    "ms-vscode-remote.remote-wsl",
+    "ms-vscode.powershell"
   ],
   "settingsSync.ignoredSettings": [],
   "claudeCode.preferredLocation": "panel",
