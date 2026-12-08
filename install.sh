@@ -122,6 +122,12 @@ alias.lg log --oneline --graph --decorate -20
 alias.uncommit reset --soft HEAD~1
 alias.fixup commit --fixup
 EOF
+# Azure DevOps via token do `az login`, sem PAT salvo.
+# Login: az login --tenant <id do tenant>
+#   (o tenant do Azure DevOps pode nao ser o do e-mail; device code e bloqueado)
+link "$DOTFILES/scripts/git-credential-azure-cli" "$HOME/.local/bin/git-credential-azure-cli"
+git config --global credential.https://dev.azure.com.helper azure-cli
+[ -z "${AZURE_DEVOPS_ORG:-}" ] || git config --global "credential.https://$AZURE_DEVOPS_ORG.visualstudio.com.helper" azure-cli
 git config --global alias.gone "!git branch -vv | grep ': gone]' | awk '{print \$1}'"
 ok "git config aplicado"
 
