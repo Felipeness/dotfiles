@@ -40,8 +40,13 @@ if [ "$SKIP_BREW" = 0 ]; then
   step "Homebrew"
   if [ -x /opt/homebrew/bin/brew ]; then
     eval "$(/opt/homebrew/bin/brew shellenv)"
-    brew bundle --file="$DOTFILES/macos/Brewfile"
-    ok "Brewfile aplicado"
+    # cask que pede sudo (docker-desktop) falha fora de um terminal interativo;
+    # nao derruba o resto do setup por isso
+    if brew bundle --file="$DOTFILES/macos/Brewfile"; then
+      ok "Brewfile aplicado"
+    else
+      warn "algum item do Brewfile falhou; rode de novo num terminal: brew bundle --file=$DOTFILES/macos/Brewfile"
+    fi
   else
     warn "brew nao instalado (precisa de senha de admin). Rode e depois repita este script:"
     warn '/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"'
