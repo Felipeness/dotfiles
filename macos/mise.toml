@@ -1,0 +1,21 @@
+# Mise global (macOS) — linkado em ~/.config/mise/config.toml pelo install.sh
+# No Windows essas CLIs vem do winget; no mac o mise instala tudo sem sudo.
+[tools]
+node = "22"
+python = "3.13"
+go = "latest"
+helmfile = "latest"
+helm = "latest"
+gh = "latest"
+starship = "latest"
+fzf = "latest"
+zoxide = "latest"
+neovim = "latest"
+ripgrep = "latest"
+fd = "latest"
+lazygit = "latest"
+xh = "latest"
+rtk = "latest"
+
+[settings]
+experimental = true
