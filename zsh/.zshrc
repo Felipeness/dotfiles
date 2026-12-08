@@ -17,6 +17,10 @@ command -v starship >/dev/null && eval "$(starship init zsh)"
 command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
 command -v fzf >/dev/null && source <(fzf --zsh)
 
+# Option+setas pulam palavra (o Ghostty manda Alt+seta puro, ver ghostty/config)
+bindkey '^[[1;3D' backward-word
+bindkey '^[[1;3C' forward-word
+
 # Aliases
 alias g=git k=kubectl h=helm d=docker http=xh vim=nvim
 alias gs='git status'

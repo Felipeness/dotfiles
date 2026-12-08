@@ -37,10 +37,13 @@ map("n", "<leader>j", "<cmd>cnext<CR>zz", { desc = "Next quickfix" })
 map("n", "<leader>k", "<cmd>cprev<CR>zz", { desc = "Prev quickfix" })
 
 -- ── Split resize with arrows ─────────────────────────────────────────
-map("n", "<C-Up>", "<cmd>resize +2<cr>", { desc = "Increase height" })
-map("n", "<C-Down>", "<cmd>resize -2<cr>", { desc = "Decrease height" })
-map("n", "<C-Left>", "<cmd>vertical resize -2<cr>", { desc = "Decrease width" })
-map("n", "<C-Right>", "<cmd>vertical resize +2<cr>", { desc = "Increase width" })
+-- No macOS Ctrl+setas sao do Mission Control e da troca de mesa e nunca chegam
+-- no nvim; la o resize vai no Option (o Ghostty trata Option como Alt).
+local resize_mod = vim.fn.has("mac") == 1 and "A" or "C"
+map("n", "<" .. resize_mod .. "-Up>", "<cmd>resize +2<cr>", { desc = "Increase height" })
+map("n", "<" .. resize_mod .. "-Down>", "<cmd>resize -2<cr>", { desc = "Decrease height" })
+map("n", "<" .. resize_mod .. "-Left>", "<cmd>vertical resize -2<cr>", { desc = "Decrease width" })
+map("n", "<" .. resize_mod .. "-Right>", "<cmd>vertical resize +2<cr>", { desc = "Increase width" })
 
 -- ── Terminal ──────────────────────────────────────────────────────────
 map("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
