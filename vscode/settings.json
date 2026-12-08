@@ -1,0 +1,296 @@
+{
+  // ── Editor ──────────────────────────────────────────────────────────
+  "editor.fontFamily": "Maple Mono NF",
+  "editor.fontLigatures": true,
+  "editor.fontSize": 14,
+  "editor.lineHeight": 24,
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.detectIndentation": true,
+  "editor.wordWrap": "on",
+  "editor.rulers": [
+    80,
+    120
+  ],
+  "editor.renderLineHighlight": "gutter",
+  "editor.minimap.enabled": false,
+  "editor.accessibilitySupport": "off",
+  "editor.cursorBlinking": "smooth",
+  "editor.cursorSmoothCaretAnimation": "on",
+  "editor.smoothScrolling": true,
+  "editor.linkedEditing": true,
+  "editor.bracketPairColorization.enabled": true,
+  "editor.bracketPairColorization.independentColorPoolPerBracketType": true,
+  "editor.guides.bracketPairs": "active",
+  "editor.guides.indentation": true,
+  "editor.guides.highlightActiveIndentation": true,
+  "editor.renderWhitespace": "selection",
+  "editor.stickyScroll.enabled": true,
+  "editor.stickyScroll.maxLineCount": 5,
+  "editor.stickyTabStops": true,
+  "editor.unicodeHighlight.invisibleCharacters": true,
+  "editor.unicodeHighlight.ambiguousCharacters": true,
+  "editor.inlineSuggest.enabled": false,
+  "editor.inlayHints.enabled": "onUnlessPressed",
+  "editor.quickSuggestions": {
+    "other": "on",
+    "comments": "off",
+    "strings": "on"
+  },
+  "editor.suggestSelection": "first",
+  "editor.semanticHighlighting.enabled": false,
+  "editor.largeFileOptimizations": true,
+  // ── Formatting ──────────────────────────────────────────────────────
+  "editor.formatOnSave": true,
+  "editor.formatOnPaste": false,
+  "editor.formatOnType": false,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit",
+    "source.organizeImports": "explicit"
+  },
+  // ── Files ───────────────────────────────────────────────────────────
+  "files.autoSave": "afterDelay",
+  "files.autoSaveDelay": 1000,
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "files.trimFinalNewlines": true,
+  "files.encoding": "utf8",
+  "files.exclude": {
+    "**/.git": true,
+    "**/.DS_Store": true,
+    "**/Thumbs.db": true,
+    "**/__pycache__": true,
+    "**/.pytest_cache": true,
+    "**/*.pyc": true
+  },
+  "files.watcherExclude": {
+    "**/.git/objects/**": true,
+    "**/.git/subtree-cache/**": true,
+    "**/node_modules/**": true,
+    "**/dist/**": true,
+    "**/build/**": true,
+    "**/out/**": true,
+    "**/.next/**": true,
+    "**/.nuxt/**": true,
+    "**/.turbo/**": true,
+    "**/coverage/**": true,
+    "**/tmp/**": true,
+    "**/__pycache__/**": true,
+    "**/.pytest_cache/**": true,
+    "**/.venv/**": true,
+    "**/vendor/**": true
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/build": true,
+    "**/coverage": true,
+    "**/.next": true,
+    "**/*.min.js": true,
+    "**/*.min.css": true,
+    "**/*.map": true,
+    "**/package-lock.json": true,
+    "**/yarn.lock": true,
+    "**/pnpm-lock.yaml": true
+  },
+  "search.smartCase": true,
+  "search.showLineNumbers": true,
+  // ── Explorer ────────────────────────────────────────────────────────
+  "explorer.compactFolders": false,
+  "explorer.confirmDelete": false,
+  "explorer.confirmDragAndDrop": false,
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.expand": false,
+  "explorer.fileNesting.patterns": {
+    "package.json": "package-lock.json, yarn.lock, pnpm-lock.yaml, .npmrc, .yarnrc*, .nvmrc, .node-version",
+    "tsconfig.json": "tsconfig.*.json",
+    ".eslintrc*": ".eslintignore, .prettierrc*, .prettierignore, .editorconfig, .stylelintrc*",
+    ".env": ".env.*, .env.local, .env.development, .env.production, .env.test",
+    "Dockerfile": "docker-compose.*, .dockerignore",
+    ".gitignore": ".gitattributes, .gitmodules",
+    "README.md": "CHANGELOG.md, LICENSE*, CONTRIBUTING.md",
+    "go.mod": "go.sum",
+    "pyproject.toml": "poetry.lock, requirements*.txt, .python-version, setup.cfg, setup.py"
+  },
+  // ── Workbench ───────────────────────────────────────────────────────
+  "workbench.colorTheme": "Hyper Dracula",
+  "workbench.preferredDarkColorTheme": "Hyper Dracula",
+  "workbench.iconTheme": "vscode-icons",
+  "workbench.startupEditor": "none",
+  "workbench.editor.labelFormat": "short",
+  "workbench.editor.decorations.colors": true,
+  "workbench.editor.highlightModifiedTabs": true,
+  "workbench.editor.tabSizing": "shrink",
+  "workbench.editor.limit.enabled": true,
+  "workbench.editor.limit.value": 10,
+  "workbench.editor.wrapTabs": true,
+  "workbench.list.smoothScrolling": true,
+  "window.autoDetectColorScheme": true,
+  "workbench.secondarySideBar.defaultVisibility": "visible",
+  "chat.viewSessions.orientation": "stacked",
+  // ── Breadcrumbs ─────────────────────────────────────────────────────
+  "breadcrumbs.enabled": true,
+  // ── Terminal ────────────────────────────────────────────────────────
+  "terminal.integrated.profiles.windows": {
+    "Git Bash": {
+      "source": "Git Bash",
+      "args": [
+        "-l"
+      ],
+      "icon": "terminal-bash"
+    },
+    "PowerShell": {
+      "source": "PowerShell",
+      "icon": "terminal-powershell"
+    }
+  },
+  "terminal.integrated.defaultProfile.windows": "Git Bash",
+  "terminal.integrated.env.windows": {
+    "CHERE_INVOKING": "1"
+  },
+  "terminal.integrated.fontFamily": "Maple Mono NF",
+  "terminal.integrated.fontSize": 14,
+  "terminal.integrated.lineHeight": 1.2,
+  "terminal.integrated.gpuAcceleration": "auto",
+  "terminal.integrated.smoothScrolling": true,
+  "terminal.integrated.scrollback": 5000,
+  "terminal.integrated.cursorBlinking": true,
+  "terminal.integrated.cursorStyle": "line",
+  "terminal.integrated.enablePersistentSessions": true,
+  "terminal.integrated.shellIntegration.enabled": true,
+  "terminal.integrated.shellIntegration.decorationsEnabled": "both",
+  "terminal.integrated.stickyScroll.enabled": true,
+  "terminal.integrated.copyOnSelection": true,
+  // ── Git ─────────────────────────────────────────────────────────────
+  "git.autofetch": true,
+  "git.autofetchPeriod": 180,
+  "git.enableSmartCommit": true,
+  "git.confirmSync": false,
+  "git.autoStash": true,
+  "git.pruneOnFetch": true,
+  "git.fetchOnPull": true,
+  "git.branchProtection": [
+    "main",
+    "master",
+    "develop"
+  ],
+  "git.mergeEditor": true,
+  "git.openRepositoryInParentFolders": "always",
+  "scm.defaultViewMode": "tree",
+  "scm.diffDecorations": "all",
+  // ── Diff Editor ─────────────────────────────────────────────────────
+  "diffEditor.renderSideBySide": true,
+  "diffEditor.hideUnchangedRegions.enabled": true,
+  "diffEditor.experimental.showMoves": true,
+  "diffEditor.ignoreTrimWhitespace": false,
+  // ── Telemetry ───────────────────────────────────────────────────────
+  "telemetry.telemetryLevel": "off",
+  // ── Security ────────────────────────────────────────────────────────
+  "security.workspace.trust.untrustedFiles": "open",
+  "security.allowedUNCHosts": [
+    "wsl.localhost"
+  ],
+  "remote.autoForwardPortsSource": "hybrid",
+  // ── Language: TypeScript ────────────────────────────────────────────
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "typescript.updateImportsOnFileMove.enabled": "always",
+  "typescript.inlayHints.parameterNames.enabled": "literals",
+  // ── Language: JavaScript ────────────────────────────────────────────
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "javascript.updateImportsOnFileMove.enabled": "always",
+  // ── Language: JSON ──────────────────────────────────────────────────
+  "[jsonc]": {
+    "editor.defaultFormatter": "vscode.json-language-features"
+  },
+  // ── Language: Vue ───────────────────────────────────────────────────
+  "[vue]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  // ── Language: YAML ──────────────────────────────────────────────────
+  "[yaml]": {
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2,
+    "editor.autoIndent": "advanced",
+    "diffEditor.ignoreTrimWhitespace": false
+  },
+  // ── Language: Go ────────────────────────────────────────────────────
+  "[go]": {
+    "editor.tabSize": 4,
+    "editor.insertSpaces": false
+  },
+  "go.inlayHints.assignVariableTypes": true,
+  "go.inlayHints.compositeLiteralFields": true,
+  "go.inlayHints.compositeLiteralTypes": true,
+  "go.inlayHints.constantValues": true,
+  "go.inlayHints.functionTypeParameters": true,
+  "go.inlayHints.parameterNames": true,
+  "go.inlayHints.rangeVariableTypes": true,
+  // ── Language: Python ────────────────────────────────────────────────
+  "[python]": {
+    "editor.tabSize": 4,
+    "editor.rulers": [
+      88
+    ]
+  },
+  // ── Language: Markdown ──────────────────────────────────────────────
+  "[markdown]": {
+    "editor.wordWrap": "on",
+    "files.trimTrailingWhitespace": false,
+    "editor.quickSuggestions": {
+      "other": "off",
+      "comments": "off",
+      "strings": "off"
+    }
+  },
+  // ── Emmet ───────────────────────────────────────────────────────────
+  "emmet.includeLanguages": {
+    "javascript": "javascriptreact"
+  },
+  "emmet.syntaxProfiles": {
+    "javascript": "jsx"
+  },
+  "emmet.triggerExpansionOnTab": true,
+  // ── Prettier ────────────────────────────────────────────────────────
+  "prettier.bracketSameLine": true,
+  // ── Tailwind CSS ────────────────────────────────────────────────────
+  "tailwindCSS.includeLanguages": {
+    "html": "html",
+    "javascript": "javascript",
+    "css": "css",
+    "astro": "html"
+  },
+  // ── Copilot ─────────────────────────────────────────────────────────
+  "github.copilot.editor.enableAutoCompletions": false,
+  "github.copilot.nextEditSuggestions.enabled": false,
+  // ── cSpell ──────────────────────────────────────────────────────────
+  "cSpell.userWords": [
+    "aiohttp",
+    "zustand"
+  ],
+  // ── Prisma ──────────────────────────────────────────────────────────
+  "prisma.showPrismaDataPlatformNotification": false,
+  // ── Docker ──────────────────────────────────────────────────────────
+  "docker.extension.enableComposeLanguageServer": false,
+  // ── Settings Sync ───────────────────────────────────────────────────
+  "settingsSync.ignoredExtensions": [
+    "prisma.prisma-insider"
+  ],
+  "settingsSync.ignoredSettings": [],
+  "claudeCode.preferredLocation": "panel",
+  "yaml.disableSchemaDetection": [
+    "**/.github/workflows/*.yml",
+    "**/.github/workflows/*.yaml",
+    "**/.gitea/workflows/*.yml",
+    "**/.gitea/workflows/*.yaml",
+    "**/.forgejo/workflows/*.yml",
+    "**/.forgejo/workflows/*.yaml"
+  ],
+  "claudeCode.newLook": true
+}
