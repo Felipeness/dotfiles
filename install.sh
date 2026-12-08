@@ -201,6 +201,15 @@ if [ "$SKIP_CLAUDE" = 0 ]; then
   claude-statusline install --preset "$STATUSLINE_PRESET" --force >/dev/null
   ok "statusline preset $STATUSLINE_PRESET"
 
+  # Conta pessoal do Claude Code (claude em ~/pessoal, ou claude-pessoal):
+  # mesma config via links, login/historico/MCPs proprios
+  personal="$HOME/.claude-pessoal"
+  mkdir -p "$personal"
+  for item in CLAUDE.md CLAUDE-expanded.md RTK.md settings.json hooks commands skills agents scripts songs plugins; do
+    [ -e "$CLAUDE_DIR/$item" ] && ln -sfn "$CLAUDE_DIR/$item" "$personal/$item"
+  done
+  ok "conta pessoal em $personal (login: claude-pessoal, depois /login)"
+
   # MCPs de usuario
   if command -v claude >/dev/null; then
     existing="$(claude mcp list 2>/dev/null || true)"
@@ -210,6 +219,13 @@ if [ "$SKIP_CLAUDE" = 0 ]; then
     add_mcp context7 -- "$npx" -y @upstash/context7-mcp@latest
     add_mcp deepwiki -- "$npx" -y mcp-deepwiki@latest
     add_mcp playwright -- "$npx" -y @playwright/mcp@latest
+    # os mesmos na conta pessoal (ficam no .claude.json de cada config dir)
+    existing="$(CLAUDE_CONFIG_DIR="$personal" claude mcp list 2>/dev/null || true)"
+    for spec in "context7 @upstash/context7-mcp@latest" "deepwiki mcp-deepwiki@latest" "playwright @playwright/mcp@latest"; do
+      set -- $spec
+      grep -q "^$1:" <<<"$existing" || CLAUDE_CONFIG_DIR="$personal" claude mcp add -s user "$1" -- "$npx" -y "$2" >/dev/null
+    done
+    ok "MCPs na conta pessoal"
 
     # Plugins do enabledPlugins (marketplaces extras vem do extraKnownMarketplaces)
     jq -r '.extraKnownMarketplaces // {} | .[].source.repo' "$current" | while read -r repo; do
