@@ -12,3 +12,8 @@ macos-option-as-alt = left
 
 window-padding-x = 8
 window-padding-y = 8
+
+# Option+setas chegam como Alt+seta (o nvim usa para redimensionar split no Mac);
+# o pulo de palavra no shell fica no zsh (bindkey no .zshrc)
+keybind = alt+arrow_left=unbind
+keybind = alt+arrow_right=unbind
