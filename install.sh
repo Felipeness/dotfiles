@@ -82,6 +82,7 @@ ok "node $(node -v), python $(python --version | cut -d' ' -f2), rtk $(rtk --ver
 step "zsh, starship, nvim, ghostty, tmux"
 link "$DOTFILES/zsh/.zshrc" "$HOME/.zshrc"
 link "$DOTFILES/zsh/.zprofile" "$HOME/.zprofile"
+link "$DOTFILES/zsh/.zshenv" "$HOME/.zshenv"
 link "$DOTFILES/starship/starship.toml" "$HOME/.config/starship.toml"
 link "$DOTFILES/nvim" "$HOME/.config/nvim"
 link "$DOTFILES/ghostty" "$HOME/.config/ghostty"
