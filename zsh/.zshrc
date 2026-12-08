@@ -34,4 +34,20 @@ rtk-toggle() {
   esac
 }
 
+# gh segue a pasta, como o includeIf do git: ~/pessoal usa a conta pessoal.
+# GH_TOKEN por shell, para uma aba nao trocar a conta das outras.
+GH_PERSONAL_USER=Felipeness
+GH_WORK_USER=felipecoelho-eng
+_gh_account_by_dir() {
+  command -v gh >/dev/null || return
+  local want=$GH_WORK_USER
+  [[ $PWD == $HOME/pessoal || $PWD == $HOME/pessoal/* ]] && want=$GH_PERSONAL_USER
+  [[ $want == $_GH_ACCOUNT ]] && return
+  export GH_TOKEN="$(GH_TOKEN= gh auth token --hostname github.com --user "$want" 2>/dev/null)"
+  _GH_ACCOUNT=$want
+}
+autoload -Uz add-zsh-hook
+add-zsh-hook chpwd _gh_account_by_dir
+_gh_account_by_dir
+
 [ -f ~/.zshrc.local ] && source ~/.zshrc.local
