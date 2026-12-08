@@ -6,5 +6,5 @@ cask "font-maple-mono-nf"
 cask "docker-desktop"
 cask "mongodb-compass"
 cask "visual-studio-code"
-cask "cursor"
+cask "grok-build-app"  # Cursor (renomeado no homebrew)
 cask "postman"
