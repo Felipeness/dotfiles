@@ -157,6 +157,8 @@ O `install.ps1` já aplica tudo: mescla `windows-terminal/settings.fragment.json
 | `Ctrl+Alt+T` | Windows Terminal (admin) |
 | `Ctrl+Alt+N` | Neovim no Windows Terminal (admin) |
 
+No macOS os mesmos atalhos abrem o Ghostty, via Hammerspoon (`macos/hammerspoon/init.lua`).
+
 Para o desfoque (`useAcrylic`), ligar Personalização > Cores > Efeitos de transparência.
 
 **macOS**

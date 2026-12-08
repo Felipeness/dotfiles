@@ -90,6 +90,7 @@ link "$DOTFILES/starship/starship.toml" "$HOME/.config/starship.toml"
 link "$DOTFILES/nvim" "$HOME/.config/nvim"
 link "$DOTFILES/ghostty" "$HOME/.config/ghostty"
 link "$DOTFILES/tmux/.tmux.conf" "$HOME/.tmux.conf"
+link "$DOTFILES/macos/hammerspoon" "$HOME/.hammerspoon"
 link "$DOTFILES/scripts/claude-workspace.sh" "$HOME/.local/bin/claude-workspace"
 
 # 4. Git: aplica so a parte portavel do git/.gitconfig, sem pisar em user/includeIf.
