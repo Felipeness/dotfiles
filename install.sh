@@ -132,6 +132,23 @@ git config --global credential.https://grupoltm.visualstudio.com.helper azure-cl
 git config --global alias.gone "!git branch -vv | grep ': gone]' | awk '{print \$1}'"
 ok "git config aplicado"
 
+# 4b. VS Code: a fonte de verdade e o Settings Sync (conta do VS Code); vscode/
+#     e o backup versionado. Instala extensoes que faltam e so copia o settings
+#     se o local estiver vazio, para nao brigar com o Sync.
+if command -v code >/dev/null; then
+  step "VS Code"
+  installed="$(code --list-extensions)"
+  while read -r ext; do
+    [ -n "$ext" ] && ! grep -qx "$ext" <<<"$installed" && code --install-extension "$ext" >/dev/null 2>&1 && ok "extensao $ext"
+  done < "$DOTFILES/vscode/extensions.txt"
+  vs_settings="$HOME/Library/Application Support/Code/User/settings.json"
+  if [ ! -s "$vs_settings" ] || [ "$(tr -d '[:space:]' < "$vs_settings")" = "{}" ]; then
+    mkdir -p "$(dirname "$vs_settings")" && cp "$DOTFILES/vscode/settings.json" "$vs_settings"
+    ok "settings.json do VS Code copiado"
+  fi
+  ok "VS Code ok (atualize o backup com: code --list-extensions > vscode/extensions.txt)"
+fi
+
 # 5. Claude Code
 if [ "$SKIP_CLAUDE" = 0 ]; then
   step "Claude Code"
