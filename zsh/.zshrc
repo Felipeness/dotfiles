@@ -57,15 +57,30 @@ _gh_account_by_dir
 # Claude Code segue a pasta, como o gh: ~/pessoal usa a conta pessoal
 # (CLAUDE_CONFIG_DIR separado = login, historico e MCPs separados; CLAUDE.md,
 # hooks, skills e plugins sao links para ~/.claude). Forcar: claude-pessoal / claude-empresa.
+# Sessao interativa sempre abre com --dangerously-skip-permissions (os hooks
+# continuam valendo); subcomandos (auth, mcp, plugin...) nao aceitam a flag.
 CLAUDE_PERSONAL_DIR="$HOME/.claude-pessoal"
-claude() {
-  if [[ $PWD == $HOME/pessoal || $PWD == $HOME/pessoal/* ]]; then
-    CLAUDE_CONFIG_DIR="$CLAUDE_PERSONAL_DIR" command claude "$@"
+_CLAUDE_SUBCOMMANDS=(accept-program agents attach auth auto-mode doctor gateway import install logs mcp plugin purge respawn rm setup-token stop ultrareview update)
+
+_claude_run() {
+  local config_dir="$1"; shift
+  local -a flags=()
+  (( ${_CLAUDE_SUBCOMMANDS[(Ie)$1]} )) || flags=(--dangerously-skip-permissions)
+  if [[ -n $config_dir ]]; then
+    CLAUDE_CONFIG_DIR="$config_dir" command claude "${flags[@]}" "$@"
   else
-    command claude "$@"
+    (unset CLAUDE_CONFIG_DIR; command claude "${flags[@]}" "$@")
   fi
 }
-claude-pessoal() { CLAUDE_CONFIG_DIR="$CLAUDE_PERSONAL_DIR" command claude "$@"; }
-claude-empresa() { (unset CLAUDE_CONFIG_DIR; command claude "$@"); }
+
+claude() {
+  if [[ $PWD == $HOME/pessoal || $PWD == $HOME/pessoal/* ]]; then
+    _claude_run "$CLAUDE_PERSONAL_DIR" "$@"
+  else
+    _claude_run "" "$@"
+  fi
+}
+claude-pessoal() { _claude_run "$CLAUDE_PERSONAL_DIR" "$@"; }
+claude-empresa() { _claude_run "" "$@"; }
 
 [ -f ~/.zshrc.local ] && source ~/.zshrc.local
