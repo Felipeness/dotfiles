@@ -4,6 +4,10 @@
 node = "22"
 python = "3.13"
 go = "latest"
+dotnet = "10"
+rust = "stable"
+bun = "latest"
+pnpm = "latest"
 helmfile = "latest"
 helm = "latest"
 gh = "latest"
@@ -16,6 +20,11 @@ fd = "latest"
 lazygit = "latest"
 xh = "latest"
 rtk = "latest"
+kubectl = "latest"
+k9s = "latest"
+awscli = "latest"
+terraform = "latest"
+mongosh = "latest"
 
 [settings]
 experimental = true
