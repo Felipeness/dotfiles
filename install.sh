@@ -73,7 +73,10 @@ command -v mise >/dev/null || curl -fsSL https://mise.run | sh
 link "$DOTFILES/macos/mise.toml" "$HOME/.config/mise/config.toml"
 # o hook do rtk reescreve comandos para `rtk ...`; ~/.local/bin esta no PATH de
 # qualquer sessao do Claude (e onde o claude mora), o shim do mise nem sempre
-ln -sf "$HOME/.local/share/mise/shims/rtk" "$HOME/.local/bin/rtk"
+# node/npm/npx tambem: hooks de plugin (ponytail) chamam `node` puro
+for bin in rtk node npm npx; do
+  ln -sf "$HOME/.local/share/mise/shims/$bin" "$HOME/.local/bin/$bin"
+done
 mise install -y
 eval "$(mise env -s bash)"
 ok "node $(node -v), python $(python --version | cut -d' ' -f2), rtk $(rtk --version | cut -d' ' -f2)"
