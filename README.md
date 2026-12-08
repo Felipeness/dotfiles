@@ -15,6 +15,21 @@ Set-ExecutionPolicy Bypass -Scope Process -Force
 & $HOME\dotfiles\install.ps1
 ```
 
+## Quick Start (macOS)
+
+```bash
+git clone git@github.com:Felipeness/dotfiles.git ~/pessoal/dotfiles
+git clone git@github.com:Felipeness/claude-statusline.git ~/pessoal/claude-statusline  # opcional, compila a statusline do main
+~/pessoal/dotfiles/install.sh            # --skip-brew, --skip-claude, --preset plan|compact|gateway
+```
+
+Sem sudo: CLIs (node, python, go, gh, starship, fzf, zoxide, neovim, rtk...) vem do mise via `macos/mise.toml`.
+Com brew (pede senha de admin): so `macos/Brewfile` (tmux, Ghostty, Maple Mono NF).
+
+O script liga `zsh/.zshrc`, starship, nvim, ghostty e tmux por symlink, aplica a parte portavel do `git/.gitconfig`
+sem tocar em `user`/`includeIf`, copia `claude/` para `~/.claude` trocando os caminhos `C:/Users/felip` pelo `$HOME`,
+mescla o `settings.json` com o que ja existe (backup ao lado), instala statusline, MCPs e plugins. Pode rodar de novo.
+
 ## O que e instalado
 
 ### Ferramentas CLI (via winget)
