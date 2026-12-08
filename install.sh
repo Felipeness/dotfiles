@@ -52,6 +52,9 @@ fi
 step "mise e ferramentas CLI"
 command -v mise >/dev/null || curl -fsSL https://mise.run | sh
 link "$DOTFILES/macos/mise.toml" "$HOME/.config/mise/config.toml"
+# o hook do rtk reescreve comandos para `rtk ...`; ~/.local/bin esta no PATH de
+# qualquer sessao do Claude (e onde o claude mora), o shim do mise nem sempre
+ln -sf "$HOME/.local/share/mise/shims/rtk" "$HOME/.local/bin/rtk"
 mise install -y
 eval "$(mise env -s bash)"
 ok "node $(node -v), python $(python --version | cut -d' ' -f2), rtk $(rtk --version | cut -d' ' -f2)"
@@ -107,9 +110,14 @@ if [ "$SKIP_CLAUDE" = 0 ]; then
   mkdir -p "$CLAUDE_DIR"
 
   # O repo guarda os caminhos do Windows; aqui eles viram os do mac.
+  # node e rtk pelo shim do mise: o Claude Code pode subir sem o mise no PATH
+  # (aberto pelo Dock ou antes do mise existir) e os hooks quebrariam.
+  shims="$HOME/.local/share/mise/shims"
   to_mac() {
     sed -e "s#C:/Users/felip/bin/claude-statusline.exe#$HOME/.local/bin/claude-statusline#g" \
-        -e "s#C:/Users/felip#$HOME#g"
+        -e "s#C:/Users/felip#$HOME#g" \
+        -e "s#\"node $HOME#\"$shims/node $HOME#g" \
+        -e "s#\"rtk hook claude\"#\"$shims/rtk hook claude\"#g"
   }
 
   for f in CLAUDE.md CLAUDE-expanded.md RTK.md; do cp "$SRC/$f" "$CLAUDE_DIR/$f"; done

@@ -23,8 +23,8 @@ git clone git@github.com:Felipeness/claude-statusline.git ~/pessoal/claude-statu
 ~/pessoal/dotfiles/install.sh            # --skip-brew, --skip-claude, --preset plan|compact|gateway
 ```
 
-Sem sudo: CLIs (node, python, go, gh, starship, fzf, zoxide, neovim, rtk...) vem do mise via `macos/mise.toml`.
-Com brew (pede senha de admin): so `macos/Brewfile` (tmux, Ghostty, Maple Mono NF).
+Sem sudo: linguagens e CLIs (node, python, go, .NET, rust, bun, pnpm, gh, kubectl, awscli, terraform, mongosh, rtk...) vem do mise via `macos/mise.toml`.
+Com brew (pede senha de admin): so `macos/Brewfile` (tmux, Ghostty, Maple Mono NF, Docker Desktop, MongoDB Compass, VS Code, Cursor, Postman).
 
 O script liga `zsh/.zshrc`, starship, nvim, ghostty e tmux por symlink, aplica a parte portavel do `git/.gitconfig`
 sem tocar em `user`/`includeIf`, copia `claude/` para `~/.claude` trocando os caminhos `C:/Users/felip` pelo `$HOME`,
