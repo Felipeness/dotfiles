@@ -50,7 +50,7 @@ mescla o `settings.json` com o que ja existe (backup ao lado), instala statuslin
 | Ferramenta | Descricao |
 |------------|-----------|
 | helmfile | Orquestracao Helm |
-| node | Node.js 22 |
+| node | Node.js LTS |
 | python | Python 3.13 |
 
 ### Ferramentas via Cargo (Rust)
