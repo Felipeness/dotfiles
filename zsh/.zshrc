@@ -91,7 +91,3 @@ done
 unset plugin f
 
 [ -f ~/.zshrc.local ] && source ~/.zshrc.local
-
-# sudo without a TTY (Claude Code, brew casks): password via macOS dialog
-export SUDO_ASKPASS="$HOME/.local/bin/sudo-askpass"
-
