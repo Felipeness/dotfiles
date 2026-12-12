@@ -25,3 +25,20 @@ hs.hotkey.bind({ "ctrl", "cmd" }, "T", function() ghostty() end)
 hs.hotkey.bind({ "ctrl", "cmd" }, "N", function() ghostty({ "-e", "/bin/zsh", "-lc", "nvim" }) end)
 
 hs.alert.show("Hammerspoon: Ctrl+Cmd+T terminal, Ctrl+Cmd+N Neovim")
+
+-- Lembrete de treino (guia-neovim/treino-mac.md) as 11h e as 21h; clicar abre o treino.
+local treinoUrl = "https://github.com/Felipeness/guia-neovim/blob/main/treino-mac.md"
+
+local function lembrarTreino()
+  hs.notify.new(function() hs.urlevent.openURL(treinoUrl) end, {
+    title = "Hora do treino",
+    informativeText = "15 min de Mac + Neovim. Clique para abrir o treino do dia.",
+    withdrawAfter = 0,
+  }):send()
+end
+
+-- Global de proposito: timer sem referencia viva e coletado pelo GC do Lua e para de disparar.
+treinoTimers = {
+  hs.timer.doAt("11:00", "1d", lembrarTreino),
+  hs.timer.doAt("21:00", "1d", lembrarTreino),
+}

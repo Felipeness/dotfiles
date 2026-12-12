@@ -25,6 +25,10 @@ k9s = "latest"
 awscli = "latest"
 terraform = "latest"
 mongosh = "latest"
+uv = "latest"
 
 [settings]
 experimental = true
+# Repos do trabalho e pessoais trazem mise.toml proprio: confiar na pasta toda evita
+# que o shim aborte (e derrube os hooks) a cada clone novo.
+trusted_config_paths = ["~/familhao", "~/Desktop/Familhao", "~/pessoal"]
