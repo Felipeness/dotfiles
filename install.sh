@@ -191,16 +191,6 @@ if [ "$SKIP_CLAUDE" = 0 ]; then
   mv "$current.tmp" "$current"
   ok "settings.json mesclado (backup ao lado)"
 
-  # Aviso do Claude no mac (hooks/notify-mac.sh): so existe aqui, porque o merge acima
-  # troca a lista inteira de cada hook pela do repo (que e a do Windows).
-  notify="$CLAUDE_DIR/hooks/notify-mac.sh"
-  jq --arg stop "$notify 'Terminou, sua vez.' >/dev/null 2>&1 || true" \
-     --arg notif "$notify 'Precisa de você: permissão ou resposta.' >/dev/null 2>&1 || true" '
-    def add($event; $cmd): .hooks[$event] = ((.hooks[$event] // [])
-      | if any(.[]; .hooks[]?.command == $cmd) then . else . + [{"matcher": "", "hooks": [{"type": "command", "command": $cmd, "timeout": 10}]}] end);
-    add("Stop"; $stop) | add("Notification"; $notif)' "$current" > "$current.tmp" && mv "$current.tmp" "$current"
-  ok "aviso do Claude no mac (notificacao + som via Hammerspoon)"
-
   # Statusline: compila do main (a release pode estar atras do preset desejado)
   if [ -d "$STATUSLINE_REPO/.git" ]; then
     (
