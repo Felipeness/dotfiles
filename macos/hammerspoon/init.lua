@@ -45,6 +45,8 @@ treinoTimers = {
 
 -- Clique no aviso do Claude (claude/hooks/notify-mac.sh): traz o Ghostty para a frente,
 -- de preferencia a janela cujo titulo cita o projeto. Global: o hook chama via `hs -c`.
+-- Limite: o Claude poe o nome da conversa no titulo, nao o da pasta; com varias janelas,
+-- o clique pode cair numa que nao e a da conversa que avisou.
 function focarGhostty(projeto)
   local app = hs.application.get("com.mitchellh.ghostty")
   if not app then return hs.application.launchOrFocusByBundleID("com.mitchellh.ghostty") end
