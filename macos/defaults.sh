@@ -7,11 +7,6 @@ defaults write -g AppleInterfaceStyle Dark
 osascript -e 'tell application "System Events" to tell appearance preferences to set dark mode to true' >/dev/null \
   || echo "  ! tema escuro vale no proximo login (System Events sem permissao)"
 
-# Teclado: repeticao rapida; segurar a tecla repete em vez de abrir o menu de acentos
-defaults write -g KeyRepeat -int 2
-defaults write -g InitialKeyRepeat -int 15
-defaults write -g ApplePressAndHoldEnabled -bool false
-
 # Sem aspas/travessoes "inteligentes": comando colado no Slack volta intacto pro terminal
 defaults write -g NSAutomaticQuoteSubstitutionEnabled -bool false
 defaults write -g NSAutomaticDashSubstitutionEnabled -bool false
@@ -25,23 +20,12 @@ defaults write com.apple.finder ShowStatusBar -bool true
 defaults write com.apple.AppleMultitouchTrackpad Clicking -bool true
 defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad Clicking -bool true
 defaults -currentHost write -g com.apple.mouse.tapBehavior -int 1
-
-# Caps Lock -> Esc. hidutil nao sobrevive ao reboot, por isso o LaunchAgent reaplica no login.
-caps_to_esc='{"UserKeyMapping":[{"HIDKeyboardModifierMappingSrc":0x700000039,"HIDKeyboardModifierMappingDst":0x700000029}]}'
-hidutil property --set "$caps_to_esc" >/dev/null
-agent="$HOME/Library/LaunchAgents/local.capslock-to-esc.plist"
-mkdir -p "$(dirname "$agent")"
-cat > "$agent" <<PLIST
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-  <key>Label</key><string>local.capslock-to-esc</string>
-  <key>ProgramArguments</key>
-  <array><string>/usr/bin/hidutil</string><string>property</string><string>--set</string><string>$caps_to_esc</string></array>
-  <key>RunAtLoad</key><true/>
-</dict>
-</plist>
-PLIST
+# Clique direito no canto inferior direito, em vez de dois dedos
+for domain in com.apple.AppleMultitouchTrackpad com.apple.driver.AppleBluetoothMultitouch.trackpad; do
+  defaults write "$domain" TrackpadCornerSecondaryClick -int 2
+  defaults write "$domain" TrackpadRightClick -bool false
+done
+defaults -currentHost write -g com.apple.trackpad.trackpadCornerClickBehavior -int 1
+defaults -currentHost write -g com.apple.trackpad.enableSecondaryClick -bool false
 
 killall Finder cfprefsd 2>/dev/null || true  # nao estar rodando nao e erro
