@@ -10,7 +10,7 @@ lua_string() { /usr/bin/python3 -c 'import json,sys; print(json.dumps(sys.argv[1
 
 /opt/homebrew/bin/hs -c "
 if hs.application.frontmostApplication():bundleID() == 'com.mitchellh.ghostty' then return 'skip' end
-hs.notify.new(nil, { title = 'Claude Code' .. ($(lua_string "${project:+ · $project}")), informativeText = $(lua_string "$message") }):send()
+hs.notify.new(function() focarGhostty($(lua_string "$project")) end, { title = 'Claude Code' .. ($(lua_string "${project:+ · $project}")), informativeText = $(lua_string "$message") }):send()
 hs.sound.getByFile(os.getenv('HOME') .. '/.claude/songs/duolingo-correct.mp3'):play()
 return 'sent'
 "
