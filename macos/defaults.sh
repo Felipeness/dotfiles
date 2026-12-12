@@ -26,10 +26,6 @@ defaults write com.apple.AppleMultitouchTrackpad Clicking -bool true
 defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad Clicking -bool true
 defaults -currentHost write -g com.apple.mouse.tapBehavior -int 1
 
-# Dock: esconde sozinho, sem secao de apps recentes
-defaults write com.apple.dock autohide -bool true
-defaults write com.apple.dock show-recents -bool false
-
 # Caps Lock -> Esc. hidutil nao sobrevive ao reboot, por isso o LaunchAgent reaplica no login.
 caps_to_esc='{"UserKeyMapping":[{"HIDKeyboardModifierMappingSrc":0x700000039,"HIDKeyboardModifierMappingDst":0x700000029}]}'
 hidutil property --set "$caps_to_esc" >/dev/null
@@ -48,4 +44,4 @@ cat > "$agent" <<PLIST
 </plist>
 PLIST
 
-killall Dock Finder cfprefsd 2>/dev/null || true  # nao estar rodando nao e erro
+killall Finder cfprefsd 2>/dev/null || true  # nao estar rodando nao e erro
