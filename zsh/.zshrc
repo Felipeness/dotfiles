@@ -83,4 +83,11 @@ claude() {
 claude-pessoal() { _claude_run "$CLAUDE_PERSONAL_DIR" "$@"; }
 claude-empresa() { _claude_run "" "$@"; }
 
+# Sugestao em cinza vinda do historico (→ aceita) e comando colorido; o highlighting vem por ultimo
+for plugin in zsh-autosuggestions zsh-syntax-highlighting; do
+  f="${HOMEBREW_PREFIX:-/opt/homebrew}/share/$plugin/$plugin.zsh"
+  [ -f "$f" ] && source "$f"
+done
+unset plugin f
+
 [ -f ~/.zshrc.local ] && source ~/.zshrc.local

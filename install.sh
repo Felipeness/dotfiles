@@ -93,6 +93,11 @@ link "$DOTFILES/tmux/.tmux.conf" "$HOME/.tmux.conf"
 link "$DOTFILES/macos/hammerspoon" "$HOME/.hammerspoon"
 link "$DOTFILES/scripts/claude-workspace.sh" "$HOME/.local/bin/claude-workspace"
 
+# 3b. Preferencias do macOS (tema escuro, teclado, Finder, trackpad, Dock)
+step "macOS defaults"
+"$DOTFILES/macos/defaults.sh"
+ok "preferencias aplicadas (teclado e trackpad podem pedir logout)"
+
 # 4. Git: aplica so a parte portavel do git/.gitconfig, sem pisar em user/includeIf.
 #    (autocrlf, longpaths e fscache sao coisa de Windows e ficam de fora)
 step "git config global"
