@@ -1,5 +1,7 @@
 # So o que o mise nao cobre: binarios que precisam de lib do sistema e apps/fontes.
 brew "tmux"
+brew "zsh-autosuggestions"  # sugestao do historico enquanto digita
+brew "zsh-syntax-highlighting"
 brew "azure-cli"  # repos da Familhao no Azure DevOps (grupoltm)
 
 cask "ghostty"
@@ -8,4 +10,6 @@ cask "mongodb-compass"
 cask "visual-studio-code"
 cask "grok-build-app"  # Cursor (renomeado no homebrew)
 cask "postman"
+cask "slack"
+cask "spotify"
 cask "hammerspoon"  # atalhos globais (macos/hammerspoon/init.lua)
