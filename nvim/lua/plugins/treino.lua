@@ -1,5 +1,6 @@
 -- Treino de movimento (guia-neovim/treino-mac.md). Tudo em <leader>T:
 --   <leader>Th  liga/desliga o hardtime (bloqueia hjkl repetido e setas, sugere o movimento certo)
+--   Esc Esc Esc botão de segurança: desliga o hardtime na hora
 --   <leader>Tp  liga/desliga o precognition (mostra onde w, b, e, $ levam o cursor)
 --   <leader>Tg  abre o vim-be-good (joguinho de movimento)
 return {
@@ -12,6 +13,14 @@ return {
     },
     keys = {
       { "<leader>Th", "<cmd>Hardtime toggle<cr>", desc = "Hardtime (toggle)" },
+      {
+        "<Esc><Esc><Esc>",
+        function()
+          vim.cmd("Hardtime disable")
+          vim.notify("hardtime desligado (<leader>Th religa)")
+        end,
+        desc = "Hardtime: botão de segurança",
+      },
     },
   },
   {
