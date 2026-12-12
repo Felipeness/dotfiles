@@ -26,6 +26,6 @@ for domain in com.apple.AppleMultitouchTrackpad com.apple.driver.AppleBluetoothM
   defaults write "$domain" TrackpadRightClick -bool false
 done
 defaults -currentHost write -g com.apple.trackpad.trackpadCornerClickBehavior -int 1
-defaults -currentHost write -g com.apple.trackpad.enableSecondaryClick -bool false
+defaults -currentHost write -g com.apple.trackpad.enableSecondaryClick -bool true
 
 killall Finder cfprefsd 2>/dev/null || true  # nao estar rodando nao e erro
