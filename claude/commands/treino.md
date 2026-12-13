@@ -13,7 +13,12 @@ Leia antes de começar, sem resumir para ele:
 - `~/pessoal/guia-neovim/cola.md`: atalhos do Neovim
 - O capítulo do Neovim ligado ao dia, quando houver (`01-` a `08-`)
 
-Progresso fica em `~/.claude/treino/progresso.md`. Se não existir, crie com este formato:
+Progresso fica em `~/pessoal/guia-neovim/progresso.md`, versionado no repo `guia-neovim`. Ele é compartilhado com o treino do Claude Duet (sessões das 11h e 21h), então:
+
+- Antes de começar, rode `git -C ~/pessoal/guia-neovim pull --ff-only` e leia o arquivo de novo.
+- Se o `pull` falhar (mudança local ou conflito), pare e mostre o erro ao Felipe em vez de seguir com um progresso desatualizado.
+
+Se o arquivo não existir, crie com este formato:
 
 ```markdown
 # Progresso do treino
@@ -53,6 +58,7 @@ Argumento recebido: $ARGUMENTS
 ## No fim
 
 - Placar: "X de 10".
-- Atualize `~/.claude/treino/progresso.md`: some a sessão, registre no histórico com data e período (manhã antes das 15h, noite depois), adicione os erros novos, aumente o contador dos repetidos e remova da lista o que ele acertou duas sessões seguidas.
+- Atualize `~/pessoal/guia-neovim/progresso.md`: some a sessão, registre no histórico com data e período (manhã antes das 15h, noite depois), adicione os erros novos, aumente o contador dos repetidos e remova da lista o que ele acertou duas sessões seguidas.
 - Avance o "Dia atual" quando ele fizer 8 ou mais em duas sessões seguidas do mesmo dia. Não passe do dia 7; depois do 7, as sessões viram revisão mista.
+- Salve no repo: `git -C ~/pessoal/guia-neovim add progresso.md && git -C ~/pessoal/guia-neovim commit -m "treino: sessão AAAA-MM-DD manhã/noite, X de 10" && git -C ~/pessoal/guia-neovim push`. Se o `push` for recusado, rode `pull --rebase` uma vez e tente de novo; se ainda falhar, avise.
 - Feche com uma sugestão prática de uma linha para usar no trabalho até a próxima sessão.
