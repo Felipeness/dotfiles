@@ -2,7 +2,7 @@
 
 Configuracoes e scripts para setup rapido de ambiente de desenvolvimento Windows.
 
-**Ultima atualizacao:** Novembro 2026
+**Ultima atualizacao:** Dezembro 2026
 
 ## Quick Start
 
@@ -28,7 +28,8 @@ Com brew (pede senha de admin): so `macos/Brewfile` (tmux, Ghostty, Maple Mono N
 
 O script liga `zsh/.zshrc`, starship, nvim, ghostty e tmux por symlink, aplica a parte portavel do `git/.gitconfig`
 sem tocar em `user`/`includeIf`, copia `claude/` para `~/.claude` trocando os caminhos `C:/Users/felip` pelo `$HOME`,
-mescla o `settings.json` com o que ja existe (backup ao lado), instala statusline, MCPs e plugins. Pode rodar de novo.
+mescla o `settings.json` com o que ja existe, instala statusline, MCPs e plugins. Pode rodar de novo.
+Antes de trocar um arquivo em `~/.claude`, os dois instaladores guardam a versao anterior em `~/.claude/backups/dotfiles-<data>`.
 
 ## O que e instalado
 
@@ -93,37 +94,21 @@ dotfiles/
 │   ├── settings.json        # Full hooks, plugins, env
 │   ├── settings.local.json.template  # Permissions template
 │   ├── mcp-servers.json.template     # MCP server config template
-│   ├── CLAUDE.md            # Testing, caching, escape hatches, meta-rule
-│   ├── hooks/               # 19 hook scripts
-│   │   ├── bash-pre-checks.js
-│   │   ├── cleanup-temp-files.sh
-│   │   ├── enforce-design-first.js
-│   │   ├── guard-fork-dispatch.js
-│   │   ├── guard-skills-dispatch.js
-│   │   ├── lint-after-edit.js
-│   │   ├── mirror-pr-reminder.js
-│   │   ├── pipeline-gate.js
-│   │   ├── pipeline-precheck.js
-│   │   ├── post-compact-context.sh
+│   ├── CLAUDE.md            # Jeito de trabalhar
+│   ├── rules/codigo.md      # Regras de codigo, carregadas ao abrir arquivo de codigo
+│   ├── hooks/               # Travas e gates, com teste ao lado
+│   │   ├── trava-comandos.js    # + trava/, o leitor de shell e os 1.185 casos
+│   │   ├── rede-git.js
 │   │   ├── pre-pr-gate.js
-│   │   ├── ralph-stop-hook.js
-│   │   ├── skills-gate.js
-│   │   ├── skills-obrigatorias.js
-│   │   ├── task-completed-verify.js
-│   │   ├── task-created-validate.js
-│   │   ├── teammate-idle-check.js
-│   │   ├── typecheck-after-edit.js
-│   │   └── validate-pr-body.js
-│   ├── commands/             # 11 slash commands
-│   ├── skills/               # 38 skills
-│   │   ├── typescript/       # 452 lines (was 41)
-│   │   ├── react/            # 170 lines (was 36)
-│   │   ├── nestjs/           # 300 lines
-│   │   ├── code-quality/     # 539 lines
-│   │   ├── functional-programming/
-│   │   ├── architecture-patterns/
-│   │   ├── holonomic-systems/
-│   │   └── ... (20+ more)
+│   │   ├── merge-verde.js
+│   │   ├── stop-check.js
+│   │   ├── vigia-ci.js
+│   │   └── ...
+│   ├── commands/            # Slash commands
+│   ├── workflows/           # /revisar-pr, /investigar-bug, /auditar-modulos
+│   ├── agents/              # pesquisa, so de leitura
+│   ├── scripts/             # ralph-runner.js, motor dos Ralph Loops
+│   ├── skills/              # 51 skills
 │   └── songs/
 │       └── duolingo-correct.mp3
 ├── nvim/                    # LazyVim + solarized-osaka transparente (Windows e macOS)
@@ -196,60 +181,91 @@ Na primeira abertura do `nvim` o lazy.nvim instala tudo. Depois: `:Copilot auth`
 
 O instalador configura automaticamente o Claude Code com settings, hooks, skills, commands, MCPs e plugins.
 
-### Hooks (19)
+### Hooks
 
-| Hook | Tipo | Descricao |
-|------|------|-----------|
-| `pre-bash-guard.js` | PreToolUse (Bash) | Bloqueia comandos destrutivos (rm -rf, git push --force) e valida commits |
-| `validate-branch-name.js` | PreToolUse (Bash) | Valida naming convention de branches (type/TICKET-desc) |
-| `validate-pr-body.js` | PreToolUse (Bash) | Exige link Jira no PR body, bloqueia texto defensivo |
-| `lint-after-edit.sh` | PostToolUse (Edit/Write) | Auto-lint com Biome/ESLint apos editar arquivo |
-| `aws-profile-check.js` | PreToolUse (Bash) | Alerta ao usar AWS sem profile explicitamente definido |
-| `typecheck-after-edit.sh` | PostToolUse (Edit/Write) | Typecheck incremental TypeScript apos editar .ts/.tsx |
-| `mirror-pr-reminder.js` | PostToolUse (Bash) | Lembra de criar PR espelho em repos com master+develop |
-| `ralph-stop-hook.js` | Stop | Gerencia parada segura de Ralph Loops |
-| `teammate-idle-check.js` | PreToolUse | Detecta agentes idle em Agent Teams |
-| `task-created-validate.js` | PostToolUse | Valida criacao de tasks em Agent Teams |
-| `task-completed-verify.js` | PostToolUse | Verifica completude de tasks finalizadas |
-| `post-compact-context.sh` | Notification | Re-injeta contexto critico apos /compact |
-| `cleanup-temp-files.sh` | Stop | Limpa arquivos temporarios da sessao |
+| Hook | Quando roda | O que faz |
+|------|-------------|-----------|
+| `trava-comandos.js` (+ `trava/`) | antes de Bash e PowerShell | Barra comando destrutivo, credencial na tela, commit e branch fora do padrao. Le o comando como o shell leria |
+| `bash-pre-checks.js` | antes de Bash | Trava antiga, por texto. Fica ligada ate a nova provar que da conta sozinha |
+| `rede-git.js` | antes de `reset`, `clean`, `checkout`, `restore` e `rm` | Guarda o que nao foi commitado em `refs/resgate/` por 14 dias. Nunca bloqueia |
+| `pre-pr-gate.js` | antes de `gh pr create` e `az repos pr create` | PR so abre com titulo e corpo no padrao, `verificar-entrega` sem falha e o check completo do repositorio verde |
+| `merge-verde.js` | antes de `gh pr merge` | Merge so com o CI verde |
+| `gate-comentario-pr.js` | antes de comentar em PR | Pede a skill de tom antes do primeiro comentario |
+| `trava/mencao.js` | antes de escrever por MCP | A mesma regra de mencao dos commits, para card, pagina e mensagem |
+| `despacho.js` | antes de abrir subagente | Completa o pedido com as skills que faltam, em vez de negar |
+| `skills-gate.js` | antes de editar codigo | Pede a skill da linguagem antes da primeira edicao |
+| `pipeline-precheck.js` | antes de executar plano | Plano arriscado so executa depois da auditoria |
+| `lint-after-edit.js` | depois de editar | Biome ou ESLint so no arquivo editado |
+| `csharp-after-edit.js` | depois de editar `.cs` | Aponta espera sincrona, `catch` vazio e configuracao que nenhum codigo le. Nunca bloqueia |
+| `stop-check.js` | antes de encerrar | Roda o comando `rapido` do repositorio, so se algo mudou |
+| `fechamento.js` | antes de encerrar | Cobra uma vez o link da PR, a tela que ninguem olhou e o docker esquecido |
+| `vigia-ci.js` | depois do push | Acompanha o CI em segundo plano e avisa se ficar vermelho |
+| `mirror-pr-reminder.js` | depois de abrir PR | Lembra da PR espelho em repositorio com `master` e `develop` |
+| `estado-apos-compactar.js` | depois do `/compact` | Mede o estado do git de novo e entrega medido |
+| `trabalho-sem-push.js` | ao abrir uma conversa | Uma vez por semana, lista o que ficou sem push |
 
-### Plugins (12)
+Os testes ficam na mesma pasta (`node --test claude/hooks/*.test.mjs claude/hooks/*.test.cjs claude/hooks/trava/*.test.mjs`).
+
+Dois hooks leem `~/.claude/checks.json`, um arquivo seu, fora do repositorio, com os comandos que provam cada projeto:
+
+```json
+{
+  "/caminho/do/projeto": {
+    "rapido": "pnpm lint && pnpm test --changed",
+    "completo": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "prova": "`pnpm test` e `pnpm build`"
+  }
+}
+```
+
+O `rapido` roda antes de encerrar o turno e o `completo` antes da PR. Projeto fora do arquivo nao trava nada.
+
+### Plugins
 
 | Plugin | Status | Descricao |
 |--------|--------|-----------|
-| `hookify` | Habilitado | Criacao de hooks via regras declarativas |
-| `commit-commands` | Habilitado | Commit, push, PR em um comando |
-| `pr-review-toolkit` | Habilitado | Review de PRs com agentes especializados |
-| `claude-md-management` | Habilitado | Audit e melhoria de CLAUDE.md |
-| `feature-dev` | Habilitado | Desenvolvimento guiado de features |
-| `superpowers` | Habilitado | Brainstorming, TDD, debugging, planning |
-| `claude-code-setup` | Habilitado | Recomendacao de automacoes |
+| `superpowers` (marketplace do autor) | Habilitado | Desenho e plano de produto novo, depuracao e revisao |
+| `ponytail` | Habilitado | Solucao mais simples que funciona |
 | `frontend-design` | Habilitado | Interfaces com alta qualidade visual |
-| `update-config` | Habilitado | Configuracao de settings.json |
-| `keybindings-help` | Habilitado | Customizacao de atalhos |
-| `simplify` | Habilitado | Review de qualidade e reuso |
-| `loop` | Habilitado | Execucao recorrente de tarefas |
+| `security-guidance` | Habilitado | Aviso de seguranca durante a edicao |
+| `typescript-lsp`, `gopls-lsp`, `pyright-lsp` | Habilitado | Diagnostico e navegacao no codigo |
+| `claude-code-setup`, `claude-md-management`, `commit-commands`, `feature-dev`, `hookify`, `playground`, `pr-review-toolkit`, `skill-creator` | Desligado | Pouco uso |
 
-### Skills (27+ categorizados)
+### Skills (51)
+
+**Fluxo:**
+
+| Skill | Descricao |
+|-------|-----------|
+| `guidelines` | Do pedido a PR aberta, sem spec antes do codigo. So para quando o estrago continuaria depois de reverter |
+| `guidelines-jira` | O mesmo, a partir de um card |
+| `pre-implementation-audit` | Leitor novo confere o plano contra o codigo real, depois do ok |
+| `constitution`, `phase-gate` | Fluxo com spec, opcional |
 
 **Linguagem:**
 
 | Skill | Linhas | Descricao |
 |-------|--------|-----------|
-| `typescript` | 452 | TS/JS standards, type-safety, patterns |
-| `react` | 170 | React/Next.js, Server Components, hooks |
-| `nestjs` | 300 | Controllers, services, modules, guards |
+| `typescript` | -- | TS/JS standards, type-safety, patterns |
+| `react` | -- | React/Next.js, Server Components, hooks |
+| `nestjs` | -- | So para servico que ja usa NestJS |
+| `fastify` | -- | Servico Node novo, estilo funcional |
 | `go` | -- | Go idiomatico, concorrencia, error handling |
+| `csharp` | -- | C# 14 e .NET 10, analisador como erro de build |
+| `python` | -- | Python 3.13/3.14, FastAPI, ruff, pyright |
+| `rust` | -- | Rust para quem vem de Node/TS |
 
 **Qualidade:**
 
 | Skill | Descricao |
 |-------|-----------|
-| `code-quality` | CUPID/SOLID/DRY/KISS/YAGNI (539 linhas) |
+| `code-quality` | CUPID/SOLID/DRY/KISS/YAGNI |
 | `functional-programming` | Pure functions, ROP, CQS, imutabilidade |
 | `ultrathink-review` | Audit profundo com analise defensiva |
 | `refactoring` | Metodologia segura de refatoracao |
+| `verificar-entrega` | Gate antes da PR, com um modulo por linguagem (`-node`, `-dotnet`, `-go`, `-python`, `-rust`) |
+| `pr-jira-review` | Review de PR cruzando com o card |
+| `codebase-analysis` | Analise de um repositorio por varios angulos |
 
 **Arquitetura:**
 
@@ -259,6 +275,9 @@ O instalador configura automaticamente o Claude Code com settings, hooks, skills
 | `holonomic-systems` | SCS, Janus Effect, holarchy |
 | `api-design` | REST type-safe, webhooks, idempotencia |
 | `planning` | Decisoes de arquitetura e tecnologia |
+| `codebase-design`, `domain-modeling` | Modulo fundo e linguagem do dominio |
+| `improve-codebase-architecture`, `grilling` | Achar onde aprofundar e questionar o desenho |
+| `excalidraw-arquitetura` | Diagrama de arquitetura |
 
 **Operacoes:**
 
@@ -273,6 +292,7 @@ O instalador configura automaticamente o Claude Code com settings, hooks, skills
 |-------|-----------|
 | `ralph-implement` | Card Jira -> implementacao com TDD |
 | `ralph-review` | Review e fix automatico de PRs |
+| `ralph-security` | Superficie de ataque -> checklist -> conserto com teste |
 | `ralph-refactor` | Refatoracao incremental com testes |
 | `ralph-test` | TDD loop: testes primeiro |
 | `ralph-debug` | Bug report -> fix -> regression test |
@@ -294,22 +314,24 @@ O instalador configura automaticamente o Claude Code com settings, hooks, skills
 |-------|-----------|
 | `figma-to-code` | Pipeline pixel-perfect Figma |
 | `figma-code-connect` | Mapeamento Figma <-> componentes |
+| `ux-persona-design` | Persona, jornada e criterio antes da tela |
 
-### Commands (11)
+### Commands
 
 | Comando | Descricao |
 |---------|-----------|
 | `/new-feat [desc]` | Cria branch + desenvolve feature |
+| `/create-feature [desc]` | Branch + implementacao + QA |
 | `/review` | Revisa codigo (type safety, OWASP, a11y) |
-| `/open-pr [titulo]` | Cria PR com summary e test plan |
 | `/review-staged` | Review de changes staged |
+| `/ultrathink-review` | Review profundo |
+| `/open-pr [titulo]` | Cria PR com summary e test plan |
 | `/investigate` | Descoberta sistematica antes de planejar |
 | `/investigate-batch` | Investigacao batched |
 | `/trim` | Reduz PR description em 70% |
-| `/fix` | Lint, formatacao, pre-commit |
 | `/readme` | Gera README com Mermaid, badges, tabelas |
-| `/verify` | Validacao completa antes de commit |
 | `/fp-audit` | Audit de violacoes de programacao funcional |
+| `/budget`, `/treino` | Uso pessoal: consumo e treino |
 
 ### MCPs (7)
 
@@ -328,8 +350,9 @@ O instalador configura automaticamente o Claude Code com settings, hooks, skills
 | Variavel | Valor | Descricao |
 |----------|-------|-----------|
 | `CLAUDE_CODE_NO_FLICKER` | `1` | Desabilita flicker no output |
-| `AGENT_TEAMS` | `true` | Habilita Agent Teams |
-| `MAX_MCP_OUTPUT_TOKENS` | `50000` | Limite de tokens para output de MCPs |
+| `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS` | `1` | Habilita Agent Teams |
+| `CLAUDE_CODE_SUBAGENT_MODEL` | `sonnet` | Modelo do subagente que nao escolhe um |
+| `MAX_MCP_OUTPUT_TOKENS` | `100000` | Limite de tokens para output de MCPs |
 
 ## Git (.gitconfig)
 
