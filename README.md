@@ -1,6 +1,6 @@
 # Dotfiles
 
-Configuracoes e scripts para setup rapido de ambiente de desenvolvimento Windows.
+Configuracoes e scripts para setup rapido de ambiente de desenvolvimento em Windows, macOS e Linux.
 
 **Ultima atualizacao:** Dezembro 2026
 
@@ -30,6 +30,16 @@ O script liga `zsh/.zshrc`, starship, nvim, ghostty e tmux por symlink, aplica a
 sem tocar em `user`/`includeIf`, copia `claude/` para `~/.claude` trocando os caminhos `C:/Users/felip` pelo `$HOME`,
 mescla o `settings.json` com o que ja existe, instala statusline, MCPs e plugins. Pode rodar de novo.
 Antes de trocar um arquivo em `~/.claude`, os dois instaladores guardam a versao anterior em `~/.claude/backups/dotfiles-<data>`.
+
+## Quick Start (Linux)
+
+```bash
+git clone https://github.com/Felipeness/dotfiles.git ~/dotfiles
+~/dotfiles/linux/install.sh
+```
+
+Para Ubuntu e Debian, e separado dos outros dois: a pasta `linux/` tem o proprio instalador e o proprio `.zshrc`, com Oh My Zsh e Powerlevel10k.
+A ultima revisao e de fevereiro de 2026. O que ele instala esta em [linux/README.md](linux/README.md).
 
 ## O que e instalado
 
@@ -121,6 +131,7 @@ dotfiles/
 ├── ghostty/                 # Terminal do macOS com o mesmo visual
 │   ├── config
 │   └── themes/
+├── linux/                   # Ubuntu e Debian: instalador, zsh, Ghostty e Cursor
 ├── tmux/
 │   └── .tmux.conf           # Barra embaixo, cores solarized
 └── scripts/
