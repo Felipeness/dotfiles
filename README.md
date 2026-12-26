@@ -97,7 +97,7 @@ dotfiles/
 │   ├── CLAUDE.md            # Jeito de trabalhar
 │   ├── rules/codigo.md      # Regras de codigo, carregadas ao abrir arquivo de codigo
 │   ├── hooks/               # Travas e gates, com teste ao lado
-│   │   ├── trava-comandos.js    # + trava/, o leitor de shell e os 1.185 casos
+│   │   ├── trava-comandos.js    # + trava/, o leitor de shell e os 1.199 casos
 │   │   ├── rede-git.js
 │   │   ├── pre-pr-gate.js
 │   │   ├── merge-verde.js
