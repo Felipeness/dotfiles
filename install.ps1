@@ -236,79 +236,21 @@ if (-not (Test-Path $claudeDir)) {
 
 $sourceClaudeDir = Join-Path $scriptDir "claude"
 if (Test-Path $sourceClaudeDir) {
-    # Copiar settings.json
-    $sourceSettings = Join-Path $sourceClaudeDir "settings.json"
-    if (Test-Path $sourceSettings) {
-        Copy-Item -Path $sourceSettings -Destination "$claudeDir\settings.json" -Force
-        Write-Success "Claude settings.json copiado"
-    }
-
-    # Copiar CLAUDE.md
-    $sourceClaude = Join-Path $sourceClaudeDir "CLAUDE.md"
-    if (Test-Path $sourceClaude) {
-        Copy-Item -Path $sourceClaude -Destination "$claudeDir\CLAUDE.md" -Force
-        Write-Success "CLAUDE.md copiado"
-    }
-
-    # Copiar CLAUDE-expanded.md
-    $sourceClaudeExp = Join-Path $sourceClaudeDir "CLAUDE-expanded.md"
-    if (Test-Path $sourceClaudeExp) {
-        Copy-Item -Path $sourceClaudeExp -Destination "$claudeDir\CLAUDE-expanded.md" -Force
-        Write-Success "CLAUDE-expanded.md copiado"
-    }
-
-    # Copiar play-notification.ps1
-    $sourceNotification = Join-Path $sourceClaudeDir "play-notification.ps1"
-    if (Test-Path $sourceNotification) {
-        Copy-Item -Path $sourceNotification -Destination "$claudeDir\play-notification.ps1" -Force
-        Write-Success "play-notification.ps1 copiado"
-    }
-
-    # Copiar settings.local.json.template (como referencia)
-    $sourceLocalTemplate = Join-Path $sourceClaudeDir "settings.local.json.template"
-    if (Test-Path $sourceLocalTemplate) {
-        Copy-Item -Path $sourceLocalTemplate -Destination "$claudeDir\settings.local.json.template" -Force
-        Write-Success "settings.local.json.template copiado (referencia)"
-    }
-
-    # Copiar mcp-servers.json.template (como referencia)
-    $sourceMcpTemplate = Join-Path $sourceClaudeDir "mcp-servers.json.template"
-    if (Test-Path $sourceMcpTemplate) {
-        Copy-Item -Path $sourceMcpTemplate -Destination "$claudeDir\mcp-servers.json.template" -Force
-        Write-Success "mcp-servers.json.template copiado (referencia)"
-    }
-
-    # Copiar hooks
-    $sourceHooks = Join-Path $sourceClaudeDir "hooks"
-    if (Test-Path $sourceHooks) {
-        $destHooks = "$claudeDir\hooks"
-        if (-not (Test-Path $destHooks)) {
-            New-Item -ItemType Directory -Force -Path $destHooks | Out-Null
+    # Copia a pasta inteira. O que ja existia diferente na maquina vai antes para backups\.
+    $backupDir = Join-Path $claudeDir "backups\dotfiles-$(Get-Date -Format yyyyMMddHHmmss)"
+    Get-ChildItem -LiteralPath $sourceClaudeDir -Recurse -File | ForEach-Object {
+        $relative = $_.FullName.Substring($sourceClaudeDir.Length + 1)
+        $target = Join-Path $claudeDir $relative
+        if (Test-Path -LiteralPath $target) {
+            if ((Get-FileHash -LiteralPath $_.FullName).Hash -eq (Get-FileHash -LiteralPath $target).Hash) { return }
+            $saved = Join-Path $backupDir $relative
+            New-Item -ItemType Directory -Force -Path (Split-Path $saved) | Out-Null
+            Copy-Item -LiteralPath $target -Destination $saved
         }
-        Copy-Item -Path "$sourceHooks\*" -Destination $destHooks -Recurse -Force
-        Write-Success "Claude hooks copiados (13 scripts)"
+        New-Item -ItemType Directory -Force -Path (Split-Path $target) | Out-Null
+        Copy-Item -LiteralPath $_.FullName -Destination $target -Force
     }
-
-    # Copiar commands
-    $sourceCommands = Join-Path $sourceClaudeDir "commands"
-    if (Test-Path $sourceCommands) {
-        Copy-Item -Path $sourceCommands -Destination "$claudeDir\commands" -Recurse -Force
-        Write-Success "Claude commands copiados"
-    }
-
-    # Copiar skills
-    $sourceSkills = Join-Path $sourceClaudeDir "skills"
-    if (Test-Path $sourceSkills) {
-        Copy-Item -Path $sourceSkills -Destination "$claudeDir\skills" -Recurse -Force
-        Write-Success "Claude skills copiadas (27+)"
-    }
-
-    # Copiar songs
-    $sourceSongs = Join-Path $sourceClaudeDir "songs"
-    if (Test-Path $sourceSongs) {
-        Copy-Item -Path $sourceSongs -Destination "$claudeDir\songs" -Recurse -Force
-        Write-Success "Claude songs copiados"
-    }
+    Write-Success "claude\ copiado (o que mudou ficou em $backupDir)"
 } else {
     Write-Warning "Pasta claude nao encontrada em $sourceClaudeDir"
 }
@@ -412,16 +354,17 @@ if ($claudeCmd) {
     Write-Success " OK"
 
     Write-Host "  Instalando DeepWiki MCP..." -NoNewline
-    claude mcp add deepwiki -- npx -y "@anthropic/deepwiki-mcp@latest" 2>&1 | Out-Null
+    claude mcp add deepwiki -- npx -y "mcp-deepwiki@latest" 2>&1 | Out-Null
     Write-Success " OK"
 
     Write-Host "  Instalando Playwright MCP..." -NoNewline
     claude mcp add playwright -- npx "@playwright/mcp@latest" 2>&1 | Out-Null
     Write-Success " OK"
 
+    # Servidor oficial: o login e no navegador, sem token salvo na maquina
     Write-Host "  Instalando Atlassian MCP..." -NoNewline
-    Write-Warning " Requer ATLASSIAN_EMAIL, ATLASSIAN_API_TOKEN e ATLASSIAN_SITE_URL"
-    Write-Host "    Configure via: claude mcp add atlassian -e ATLASSIAN_EMAIL=<email> -e ATLASSIAN_API_TOKEN=<token> -e ATLASSIAN_SITE_URL=<url> -- npx -y @anthropic/atlassian-mcp@latest"
+    claude mcp add -s user --transport http atlassian https://mcp.atlassian.com/v2/mcp 2>&1 | Out-Null
+    Write-Success " OK (login: /mcp dentro do Claude Code)"
 } else {
     Write-Warning "Claude Code CLI nao encontrado. Instale com: npm install -g @anthropic-ai/claude-code"
 }
@@ -456,7 +399,7 @@ Proximos passos:
   1. Reinicie o terminal
   2. Rode 'mise doctor' para verificar a instalacao
   3. Execute 'claude-workspace.bat' para abrir 4 paineis
-  4. Configure Atlassian MCP com suas credenciais (ver acima)
+  4. Abra o Claude Code e rode /mcp para entrar no Atlassian
 
 Ferramentas instaladas:
   - mise, starship, fzf, zoxide, xh
@@ -470,10 +413,10 @@ Git configurado:
   - git maintenance (prefetch, gc, commit-graph)
 
 Claude Code configurado:
-  - Settings, CLAUDE.md, hooks (13), skills (27+), commands (11)
+  - Settings, CLAUDE.md, hooks, regras, skills, commands, agentes e workflows
   - Templates: settings.local.json, mcp-servers.json
-  - MCPs: Context7, DeepWiki, Playwright (+Atlassian manual)
-  - Plugins: 12 habilitados
+  - MCPs: Context7, DeepWiki, Playwright, Atlassian
+  - Plugins: os de enabledPlugins no settings.json
   - Env: CLAUDE_CODE_NO_FLICKER, AGENT_TEAMS, MAX_MCP_OUTPUT_TOKENS
 
 Windows Terminal:

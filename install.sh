@@ -168,26 +168,38 @@ if [ "$SKIP_CLAUDE" = 0 ]; then
   to_mac() {
     sed -e "s#C:/Users/felip/bin/claude-statusline.exe#$HOME/.local/bin/claude-statusline#g" \
         -e "s#C:/Users/felip#$HOME#g" \
-        -e "s#\"node $HOME#\"$shims/node $HOME#g" \
-        -e "s#\"rtk hook claude\"#\"$shims/rtk hook claude\"#g"
+        -e "s#\"command\": \"node\"#\"command\": \"$shims/node\"#g" \
+        -e "s#\"command\": \"rtk\"#\"command\": \"$shims/rtk\"#g"
   }
 
-  for f in CLAUDE.md CLAUDE-expanded.md RTK.md; do cp "$SRC/$f" "$CLAUDE_DIR/$f"; done
-  for d in hooks commands skills songs scripts; do
-    [ -d "$SRC/$d" ] || continue
-    mkdir -p "$CLAUDE_DIR/$d"
-    cp -R "$SRC/$d/." "$CLAUDE_DIR/$d/"
+  # Copia a pasta inteira, menos o que e mesclado, modelo ou so do Windows.
+  # O que ja existia diferente na maquina vai antes para backups/.
+  guarda="$CLAUDE_DIR/backups/dotfiles-$(date +%Y%m%d%H%M%S)"
+  novo="$(mktemp)"
+  (cd "$SRC" && find . -type f ! -name settings.json ! -name '*.template' ! -name '*.ps1') | while IFS= read -r arquivo; do
+    destino="$CLAUDE_DIR/$arquivo"
+    case "$arquivo" in
+      ./commands/*) to_mac < "$SRC/$arquivo" > "$novo" ;;
+      *) cp "$SRC/$arquivo" "$novo" ;;
+    esac
+    cmp -s "$novo" "$destino" && continue
+    if [ -e "$destino" ]; then
+      mkdir -p "$(dirname "$guarda/$arquivo")"
+      cp -p "$destino" "$guarda/$arquivo"
+    fi
+    mkdir -p "$(dirname "$destino")"
+    cat "$novo" > "$destino"
   done
-  to_mac < "$SRC/commands/budget.md" > "$CLAUDE_DIR/commands/budget.md"
-  chmod +x "$CLAUDE_DIR"/hooks/*.sh
-  ok "CLAUDE.md, hooks, commands, skills"
+  rm "$novo"
+  ok "claude/ copiado (o que mudou ficou em $guarda)"
 
   # settings.json: merge profundo, o repo vence; chaves que so existem na maquina
-  # (politicas da empresa, modelSettings locais) sao preservadas.
+  # (politicas da empresa, modelSettings locais) sao preservadas. Hook que este repo
+  # instalou antes sai; hook da maquina fica.
   current="$CLAUDE_DIR/settings.json"
   [ -f "$current" ] || echo '{}' > "$current"
   cp "$current" "$current.bak.$(date +%Y%m%d%H%M%S)"
-  to_mac < "$SRC/settings.json" | jq -s '.[0] * .[1]' "$current" - > "$current.tmp"
+  to_mac < "$SRC/settings.json" | jq -s -f "$DOTFILES/scripts/mescla-settings.jq" "$current" - > "$current.tmp"
   mv "$current.tmp" "$current"
   ok "settings.json mesclado (backup ao lado)"
 
@@ -210,7 +222,7 @@ if [ "$SKIP_CLAUDE" = 0 ]; then
   # mesma config via links, login/historico/MCPs proprios
   personal="$HOME/.claude-pessoal"
   mkdir -p "$personal"
-  for item in CLAUDE.md CLAUDE-expanded.md RTK.md settings.json hooks commands skills agents scripts songs plugins; do
+  for item in CLAUDE.md CLAUDE-expanded.md RTK.md loop.md settings.json hooks commands skills agents rules workflows scripts songs plugins; do
     [ -e "$CLAUDE_DIR/$item" ] && ln -sfn "$CLAUDE_DIR/$item" "$personal/$item"
   done
   ok "conta pessoal em $personal (login: claude-pessoal, depois /login)"
