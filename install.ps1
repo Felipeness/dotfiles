@@ -122,7 +122,11 @@ Write-Step "Configurando ferramentas via mise..."
 # Refresh PATH
 $env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User")
 
-$miseTools = @("helmfile", "node@22", "python@3.13")
+# node vem antes dos npm: e go antes do go:, que precisam deles para instalar
+$miseTools = @(
+    "helmfile", "node@22", "python@3.13", "go@1.26.2",
+    "npm:typescript-language-server", "npm:pyright", "go:golang.org/x/tools/gopls"
+)
 
 foreach ($tool in $miseTools) {
     Write-Host "  Instalando $tool..." -NoNewline
@@ -132,6 +136,17 @@ foreach ($tool in $miseTools) {
     } else {
         Write-Warning " Verificar manualmente"
     }
+}
+
+# O typescript-language-server so acha o tsserver no node_modules do projeto ou subindo a partir
+# de onde ele mesmo esta instalado, e o pacote isolado do mise nao traz um. Sem este de reserva
+# ele nao sobe fora de projeto. Fica em 6.x porque o TypeScript 7 nao tem mais lib/tsserver.js.
+Write-Host "  Instalando typescript de reserva..." -NoNewline
+mise exec -- npm install --prefix "$env:LOCALAPPDATA\mise" typescript@6 --no-fund --no-audit 2>&1 | Out-Null
+if ($LASTEXITCODE -eq 0) {
+    Write-Success " OK"
+} else {
+    Write-Warning " Verificar manualmente"
 }
 
 # ============================================

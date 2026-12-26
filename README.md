@@ -53,6 +53,10 @@ Antes de trocar um arquivo em `~/.claude`, os dois instaladores guardam a versao
 | helmfile | Orquestracao Helm |
 | node | Node.js LTS |
 | python | Python 3.13 |
+| go | Go 1.26 |
+| typescript-language-server | Language server de TypeScript e JavaScript |
+| pyright | Language server de Python |
+| gopls | Language server de Go |
 
 ### Ferramentas via Cargo (Rust)
 
