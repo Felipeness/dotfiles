@@ -116,6 +116,7 @@ dotfiles/
 │   │   ├── pre-pr-gate.js
 │   │   ├── merge-verde.js
 │   │   ├── stop-check.js
+│   │   ├── piora-do-codigo.js
 │   │   ├── vigia-ci.js
 │   │   └── ...
 │   ├── commands/            # Slash commands
@@ -209,7 +210,8 @@ O instalador configura automaticamente o Claude Code com settings, hooks, skills
 | `despacho.js` | antes de abrir subagente | Completa o pedido com as skills que faltam, em vez de negar |
 | `skills-gate.js` | antes de editar codigo | Pede a skill da linguagem antes da primeira edicao |
 | `pipeline-precheck.js` | antes de executar plano | Plano arriscado so executa depois da auditoria |
-| `lint-after-edit.js` | depois de editar | Biome ou ESLint so no arquivo editado |
+| `piora-do-codigo.js` | depois de editar, pelo shell tambem, e antes de encerrar | Compara cada funcao com ela mesma antes da edicao. Ficou complexa demais ou trocou busca por laco: o aviso volta na hora, e o que continuar pior segura o fim do turno, uma vez |
+| `lint-after-edit.js` | depois de editar | Biome, oxlint ou ESLint so nos arquivos editados |
 | `csharp-after-edit.js` | depois de editar `.cs` | Aponta espera sincrona, `catch` vazio e configuracao que nenhum codigo le. Nunca bloqueia |
 | `stop-check.js` | antes de encerrar | Roda o comando `rapido` do repositorio, so se algo mudou |
 | `lembretes.js` | depois de ler documento, editar e receber revisao | Repete a regra na hora em que ela decide: quem vence quando documento e codigo discordam, nada de calar teste para passar, achado de revisao so vira edicao depois de falhar. Uma vez por agente. Nunca bloqueia |

@@ -125,7 +125,7 @@
         ]
       },
       {
-        "matcher": "Edit|Write",
+        "matcher": "Edit|Write|Bash",
         "hooks": [
           {
             "type": "command",
@@ -166,7 +166,7 @@
         ]
       },
       {
-        "matcher": "Edit|Write",
+        "matcher": "Edit|Write|Bash",
         "hooks": [
           {
             "type": "command",
@@ -202,6 +202,19 @@
               "C:/Users/felip/.claude/hooks/lembretes.js"
             ],
             "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "C:/Users/felip/.claude/hooks/piora-do-codigo.js"
+            ],
+            "timeout": 30
           }
         ]
       }
@@ -466,6 +479,19 @@
             "async": true
           }
         ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "C:/Users/felip/.claude/hooks/piora-do-codigo.js"
+            ],
+            "timeout": 30
+          }
+        ]
       }
     ],
     "Stop": [
@@ -487,6 +513,14 @@
               "C:/Users/felip/.claude/hooks/fechamento.js"
             ],
             "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "C:/Users/felip/.claude/hooks/piora-do-codigo.js"
+            ],
+            "timeout": 30
           }
         ]
       }
