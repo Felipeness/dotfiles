@@ -183,7 +183,7 @@
         "hooks": [
           {
             "type": "command",
-            "if": "Read(//**/*.md)",
+            "if": "Read(//**/*.md*)",
             "command": "node",
             "args": [
               "C:/Users/felip/.claude/hooks/lembretes.js"
